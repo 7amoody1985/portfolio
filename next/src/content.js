@@ -16,7 +16,7 @@ export const links = {
 };
 
 export const cvs = [
-  { id: 'sa', label: 'Download my CV', file: '/assets/files/Mohammed_Dasouqi_CV.pdf', place: 'Riyadh, Saudi Arabia', phone: '+966 53 862 2526', note: 'Transferable Iqama: can join without new visa sponsorship' },
+  { id: 'sa', label: 'Download my CV', file: '/assets/files/Mohammed_Dasouqi_CV.pdf', place: 'Riyadh, Saudi Arabia', phone: '+966 53 862 2526', note: 'Transferable Iqama' },
 ];
 
 const gh = (name) => `https://github.com/7amoody1985/${name}`;
@@ -142,7 +142,7 @@ export const skills = [
 ];
 export const languages = 'Arabic (native), English (fluent)';
 
-export const cvSummary = 'AI/ML Engineer with hands-on, end-to-end experience across the machine learning lifecycle, from data preprocessing and model training to evaluation and deployment. Built deep learning systems for medical image analysis (PyTorch, YOLO, EfficientUNet++), NLP and semantic-search pipelines (Sentence-BERT, LlamaIndex, local LLM deployment) and data-driven backends (FastAPI, SQL). Seeking an AI/ML Engineer or Data Engineer role building scalable, production-grade intelligent systems.';
+export const cvSummary = 'AI/ML Engineer with hands-on, end-to-end experience across the machine learning lifecycle, from data preprocessing and model training to evaluation and deployment. Built deep learning systems for medical image analysis (PyTorch, YOLO, EfficientUNet++), NLP and semantic-search pipelines (Sentence-BERT, LlamaIndex, local LLM deployment) and data-driven backends (FastAPI, SQL). Focused on building scalable, production-grade intelligent systems.';
 
 /* What the dial turns through. `cluster` is an image in public/cluster;
    without one the cluster screen is drawn in cockpit.js. */
