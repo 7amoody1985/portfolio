@@ -1,0 +1,14 @@
+@font-face { font-family: Archivo; font-weight: 100 900; font-display: swap; src: url('/fonts/archivo-variable.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: swap; src: url('/fonts/space-grotesk-variable.woff2') format('woff2'); }
+
+/* Petrol and amber: a car's instruments at night, and the same dash by day. */
+:root {
+  --bg: #0a1516; --text: #eef1ea; --muted: #a3b5b1; --line: #233b3b;
+  --accent: #ffa733; --particle: #dbe6de; --on-accent: #1d1200;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #edf2ef; --text: #0c1c1d; --muted: #435755; --line: #c6d2cd;
+  --accent: #b04300; --particle: #17383a; --on-accent: #fff;
+  color-scheme: light;
+}

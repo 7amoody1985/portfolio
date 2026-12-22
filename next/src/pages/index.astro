@@ -1,0 +1,310 @@
+---
+import '../styles/site.css';
+import { person, links, cvs, stops, projects, project, jobs, degree, skills, languages } from '../content.js';
+
+const brain = project('brain'), cursor = project('cursor-smoother'), crawler = project('crawler'), sql = project('sql'), bmw = project('bmw');
+const more = projects.filter((p) => p.site);
+
+// Newest year first; inside a year, projects are already newest first.
+const years = [];
+for (let y = 2026; y >= degree.from; y--) {
+  const items = [
+    ...projects.filter((p) => p.year === y).map((p) => ({ when: p.short ?? p.when, title: p.title, text: p.line, href: p.anchor ?? `#${p.id}` })),
+  ];
+  jobs.filter((j) => j.year === y).forEach((j) => items.push({ when: j.when, title: `${j.title}, ${j.org}`, text: j.line }));
+  if (y === degree.to) items.splice(1, 0, { when: 'Jul 2025', title: `Graduated: ${degree.title}`, text: `${degree.org}, ${degree.result}.` });
+  if (y === degree.from) items.push({ when: 'Sep 2021', title: `Started ${degree.title}`, text: `${degree.org}.` });
+  const end = items.findIndex((i) => i.title.startsWith('Graduated')); // the degree bar starts here in its last year
+  items.forEach((i, n) => { i.study = y >= degree.from && y <= degree.to && n >= end; });
+  if (items.length) years.push({ y, items });
+}
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.title, url: person.site,
+  email: `mailto:${links.email}`, sameAs: [links.github, links.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: degree.org },
+};
+const chatbot = {
+  chatbot: {
+    show: true, endpoint: 'https://portfolio-chatbot.dasouqi.workers.dev/chat', turnstileSiteKey: '0x4AAAAAADwBiqLgToA3bKd7',
+    title: 'Ask about Mohammed', greeting: "Hi, I'm Mohammed's AI assistant. Ask me anything about his skills, projects or experience.",
+    suggestions: ['What was his final-year project?', "What's his tech stack?", 'What has he built most recently?'],
+  },
+  links: { email: links.email },
+};
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{person.name}, {person.title}</title>
+    <meta name="description" content={person.description} />
+    <link rel="canonical" href={`${person.site}/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${person.site}/`} />
+    <meta property="og:title" content={`${person.name}, ${person.title}`} />
+    <meta property="og:description" content={person.description} />
+    <meta property="og:image" content={`${person.site}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a1516" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      try { var t = localStorage.getItem('mdtheme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <header class="bar">
+      <a class="bar__name" href="#top">Mohammed Dasouqi<span>.</span></a>
+      <nav aria-label="Primary">
+        <a href="#work">Projects</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" type="button">Light</button>
+    </header>
+
+    <main>
+      <section class="scene" data-scene="open" id="top">
+        <img class="still night" src="/still-night.webp" alt="" loading="lazy" width="900" height="900" />
+        <img class="still day" src="/still-day.webp" alt="" loading="lazy" width="900" height="900" />
+        <div class="copy">
+          <h1>Mohammed Dasouqi<span>.</span></h1>
+          <p class="lead">AI / ML engineer. I build deep learning for medical imaging, NLP agents, and the backends that run them.</p>
+          <p class="actions">
+            <a class="button" href="#work">See the projects</a>
+            <a href="#contact">Get my CV</a>
+            <a href={links.github}>GitHub</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="scene right" data-scene="tumor" id="work">
+        <div class="copy">
+          <h2>Finding brain tumors in MRI scans</h2>
+          <p class="when">{brain.when}</p>
+          <p>My final-year project. One network finds the tumor, a second traces its outline. I trained the detector from scratch on 800 scans, and it matched or beat the paper it is based on.</p>
+          <dl class="figures">{brain.figures.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="fine">Segmentation results on the held-out test set (BR35H). The 3D brain is an illustration, not patient data.</p>
+          <p class="actions">{brain.links.map(([t, h]) => <a href={h}>{t}</a>)}</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="crawler" id="crawler">
+        <div class="copy">
+          <h2>A crawler that reads before it clicks</h2>
+          <p class="when">{crawler.when}, two-person project</p>
+          <p>It scores every link by meaning and spends a fixed page budget on the most relevant ones. It also retrains its own models on what it finds along the way.</p>
+          <dl class="figures">{crawler.figures.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="fine">Averages over 25 runs, ahead of breadth-first and TF-IDF crawlers.</p>
+          <p class="actions links"><button type="button" data-demo="crawler">Try the simulation</button>{crawler.links.map(([t, h]) => <a href={h}>{t}</a>)}</p>
+        </div>
+      </section>
+
+      <section class="scene right" data-scene="sql" id="sql">
+        <div class="copy">
+          <h2>Ask a database in plain English</h2>
+          <p class="when">{sql.when}</p>
+          <p>Type a question and get the matching rows. A language model running on your own machine writes the SQL, so nothing leaves it and queries cost nothing.</p>
+          <p class="fine">{sql.tech}.</p>
+          <p class="actions links"><button type="button" data-demo="sql">Try the demo</button>{sql.links.map(([t, h]) => <a href={h}>{t}</a>)}</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="car" id="car">
+        <div class="copy">
+          <h2>Then I started on my car</h2>
+          <p class="when">{bmw.when}</p>
+          <p>I write apps for BMW’s iDrive 7 and test them on my own X5. Keep scrolling to get in.</p>
+        </div>
+      </section>
+
+      <section class="dash" data-scene="dash" aria-labelledby="dash-title">
+        <div class="dash__view">
+          <div class="dash__copy">
+            <h2 id="dash-title"><span id="stop-app">{stops[0].app}</span> <small id="stop-name">{stops[0].name}</small></h2>
+            <p id="stop-text" aria-live="polite">{stops[0].text}</p>
+            <p><a id="stop-link" href={stops[0].link.href}>{stops[0].link.label}</a></p>
+          </div>
+          <img class="dash__shot" id="stop-shot" alt="" loading="lazy" width="1280" height="480" />
+          <div class="dash__controls" role="group" aria-label="Turn the dial">
+            <button type="button" id="prev" aria-label="Turn the dial left">←</button>
+            <span id="hint">Turn the dial</span>
+            <button type="button" id="next" aria-label="Turn the dial right">→</button>
+          </div>
+          <p class="fine dash__note">Unofficial. Not made, endorsed or supported by BMW AG.</p>
+        </div>
+        <noscript>
+          <ul class="copy">{stops.map((s) => <li>{s.app}, {s.name}: {s.text}</li>)}</ul>
+        </noscript>
+      </section>
+
+      <section class="scene right" data-scene="cursor" id="cursor">
+        <div class="copy">
+          <h2>Then I fixed my mouse</h2>
+          <p class="when">{cursor.when}</p>
+          <p>Many wireless mice report their position only 125 times a second, so on a fast monitor the cursor jumps from spot to spot. Cursor Smoother is a small Windows app that fills the gaps, for about 9 ms of lag.</p>
+          <p class="fine">Top: the jumps. Bottom: smoothed. Slowed down so you can see it. {cursor.tech}.</p>
+          <p class="actions">{cursor.links.map(([t, h]) => <a href={h}>{t}</a>)}</p>
+        </div>
+      </section>
+
+      <div class="cover" data-cover>
+        <section class="work" aria-labelledby="more-title">
+          <h2 id="more-title">More projects</h2>
+          <ul role="list">
+            {more.map((p) => (
+              <li id={p.id}>
+                <div>
+                  <h3>{p.title}</h3><p class="when">{p.when}</p>
+                  {p.play && (
+                    <button type="button" class="play" data-play>
+                      <svg viewBox="0 0 32 22" width="34" height="23" aria-hidden="true">
+                        <path fill="currentColor" fill-rule="evenodd" d="M9 1h14c4.6 0 7.2 4.4 8.2 10.6.7 4.6.2 9-3 9.4-2.7.3-4.3-2-6-4.4a2.6 2.6 0 0 0-2.100-1.100h-8.200a2.600 2.600 0 0 0-2.100 1.100C8.100 19 6.500 21.300 3.800 21 .6 20.600.100 16.200.8 11.600 1.800 5.400 4.400 1 9 1Zm-.9 4.200v2h-2v2.200h2v2h2.200v-2h2V7.200h-2v-2H8.100ZM21 8.700a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Zm3.600-3.300a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z" />
+                      </svg>
+                      Play it here
+                    </button>
+                  )}
+                </div>
+                <div>
+                  <p>{p.site}</p>
+                  <p class="fine">{p.tech}</p>
+                  <p class="links">{p.links.map(([t, h]) => <a href={h}>{t}</a>)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="timeline" aria-labelledby="timeline-title">
+          <h2 id="timeline-title">Timeline</h2>
+          <div class="years">
+            {years.map(({ y, items }) => (
+              <div class="year">
+                <h3>{y}</h3>
+                <ol role="list">
+                  {items.map((i) => (
+                    <li class:list={{ study: i.study }}><time>{i.when}</time><b>{i.href ? <a href={i.href}>{i.title}</a> : i.title}</b><p>{i.text}</p></li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+          <p class="fine">The solid bar marks my years at university.</p>
+        </section>
+
+        <section id="skills" class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <dl>
+            {skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div><dt>Spoken</dt><dd>{languages}</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="scene" data-scene="end" id="contact">
+        <div class="copy">
+          <h2>Let’s build something<span>.</span></h2>
+          <p><a class="mail" href={`mailto:${links.email}`}>{links.email}</a></p>
+          <p class="actions">{cvs.map((c, i) => <a class:list={{ button: i === 0 }} href={c.file}>{c.label}</a>)}</p>
+          <p class="actions"><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a></p>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline define:vars={{ chatbot }}>window.__chatbot = chatbot;</script>
+    <script>
+      import { stops } from '../content.js';
+
+      const $ = (id) => document.getElementById(id);
+      const root = document.documentElement;
+      let stage = null, index = 0;
+
+      function show(i) {
+        index = i;
+        const s = stops[i];
+        $('stop-app').textContent = s.app; $('stop-name').textContent = s.name;
+        $('stop-text').textContent = s.text;
+        $('stop-link').textContent = s.link.label; $('stop-link').href = s.link.href;
+        if (root.classList.contains('no-stage')) {
+          $('stop-shot').hidden = !s.cluster;
+          if (s.cluster) $('stop-shot').src = `/cluster/${s.cluster}.webp`;
+        }
+      }
+      function turn(by) {
+        const next = (index + by + stops.length) % stops.length;
+        if (stage) stage.setStop(next, 'button'); else show(next);
+      }
+      $('prev').addEventListener('click', () => turn(-1));
+      $('next').addEventListener('click', () => turn(1));
+      document.querySelector('.dash').addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { turn(1); e.preventDefault(); }
+      });
+
+      function theme(next) {
+        root.dataset.theme = next;
+        $('theme').textContent = next === 'dark' ? 'Light' : 'Dark';
+        $('theme').setAttribute('aria-label', `Switch to the ${next === 'dark' ? 'light' : 'dark'} theme`);
+        document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+        stage?.readTheme();
+      }
+      theme(root.dataset.theme);
+      $('theme').addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('mdtheme', next); } catch {}
+        theme(next);
+      });
+
+      /* Demos, the mini-game and the assistant load on demand. */
+      const once = {};
+      const script = (src) => (once[src] ??= new Promise((ok, no) => {
+        const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s);
+      }));
+      const styles = () => (once.css ??= new Promise((ok) => {
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/js/extras.css'; l.onload = ok; l.onerror = ok; document.head.append(l);
+      }));
+      // Keeps the keyboard inside an open window, then gives focus back.
+      let trapped = null, before = null;
+      const keep = (e) => {
+        if (e.key !== 'Tab' || !trapped) return;
+        const all = [...trapped.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')].filter((el) => el.getClientRects().length);
+        if (!all.length) return;
+        const end = e.shiftKey ? all[0] : all.at(-1);
+        if (document.activeElement === end || !trapped.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); }
+      };
+      window.FocusTrap = {
+        activate(el) { trapped = el; before = document.activeElement; document.addEventListener('keydown', keep, true); },
+        release() { document.removeEventListener('keydown', keep, true); trapped = null; before?.focus?.({ preventScroll: true }); before = null; },
+      };
+      document.addEventListener('click', async (e) => {
+        const demo = e.target.closest('[data-demo]'), play = e.target.closest('[data-play]');
+        if (demo) { await Promise.all([styles(), script('/js/demos.js')]); window.Demos.open(demo.dataset.demo); }
+        if (play) { await Promise.all([styles(), script('/js/brickbreaker.js')]); window.BrickGame.open(); }
+      });
+
+      // The words are already on screen; the 3D loads after them, the assistant after that.
+      const load = async () => {
+        try {
+          if (navigator.connection?.saveData) throw new Error('data saver is on');
+          const { startStage } = await import('../scene/stage.js');
+          stage = await startStage({ canvas: $('stage'), stops, onStop: show });
+          root.classList.add('has-stage');
+          window.__stage = stage;
+        } catch (e) {
+          console.warn('3D scene unavailable, showing the page without it.', e);
+          root.classList.add('no-stage'); show(index);
+        }
+        setTimeout(async () => { await styles(); script('/js/chatbot.js'); }, 1500);
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 800 }); else setTimeout(load, 100);
+    </script>
+    <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter="https://7amoody1985.goatcounter.com/count"></script>
+  </body>
+</html>
