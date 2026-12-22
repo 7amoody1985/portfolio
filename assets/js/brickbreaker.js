@@ -75,8 +75,8 @@ window.BrickGame = (function () {
     const ACC = [col('--accent', '#22d3ee'), col('--accent-2', '#818cf8'), col('--accent-3', '#c084fc')];
     const INK = col('--text', '#e8edf7');
 
-    const paddle = { w: 74, h: 11, x: W / 2 - 37, y: H - 26, speed: 4 };
-    const ball = { r: 7, x: W / 2, y: paddle.y - 8, vx: 0, vy: 0, sp: 3 };
+    const paddle = { w: 74, h: 11, x: W / 2 - 37, y: H - 26, speed: 6 };
+    const ball = { r: 7, x: W / 2, y: paddle.y - 8, vx: 0, vy: 0, sp: 4.5 };
     let state = 'ready', score = 0, lives = 3, raf = 0;
     const keys = { left: false, right: false };
 
@@ -132,14 +132,16 @@ window.BrickGame = (function () {
     const livesEl = root.querySelector('[data-lives]');
     const msgEl = root.querySelector('[data-msg]');
 
-    /* ---- update ---- */
-    function update() {
-      if (keys.left) paddle.x = Math.max(0, paddle.x - paddle.speed);
-      if (keys.right) paddle.x = Math.min(W - paddle.w, paddle.x + paddle.speed);
+    /* ---- update ----
+       k is how many 1/60ths of a second this step covers, so the game runs at
+       the same speed on a 60 Hz and a 280 Hz screen. */
+    function update(k) {
+      if (keys.left) paddle.x = Math.max(0, paddle.x - paddle.speed * k);
+      if (keys.right) paddle.x = Math.min(W - paddle.w, paddle.x + paddle.speed * k);
       if (state === 'ready') { ball.x = paddle.x + paddle.w / 2; return; }
       if (state !== 'playing') return;
 
-      ball.x += ball.vx; ball.y += ball.vy;
+      ball.x += ball.vx * k; ball.y += ball.vy * k;
       if (ball.x < ball.r) { ball.x = ball.r; ball.vx *= -1; }
       if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx *= -1; }
       if (ball.y < ball.r) { ball.y = ball.r; ball.vy *= -1; }
@@ -187,8 +189,16 @@ window.BrickGame = (function () {
     }
     function msg(t) { if (!t) { msgEl.style.display = 'none'; } else { msgEl.textContent = t; msgEl.style.display = 'grid'; } }
 
-    function loop() { update(); draw(); raf = requestAnimationFrame(loop); }
-    loop();
+    let last = performance.now();
+    function loop(now) {
+      // a long pause (another tab, a hiccup) must not throw the ball through the bricks
+      let k = Math.min(6, Math.max(0, (now - last) * 0.06));
+      last = now;
+      for (; k > 0; k -= 1) update(Math.min(1, k));
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
 
     return function stop() {
       cancelAnimationFrame(raf);

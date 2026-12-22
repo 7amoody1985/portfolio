@@ -62,7 +62,7 @@ Also works as-is on Netlify or Vercel.
 .
 ├─ index.html              # thin template (mount points only)
 ├─ 404.html                # on-brand not-found page (GitHub Pages serves it automatically)
-├─ cv/                     # short links: /cv → résumé PDF, /cv/jo → the Jordan version
+├─ cv/                     # short links: /cv → résumé PDF
 ├─ assets/
 │  ├─ css/style.css        # styles + theme variables
 │  ├─ js/

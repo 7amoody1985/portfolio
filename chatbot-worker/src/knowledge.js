@@ -1,7 +1,7 @@
 /* =========================================================================
    knowledge.js — system prompt for the portfolio chatbot.
    Persona + guardrails + the full knowledge base (compiled by hand from
-   assets/js/config.js and Mohammed_Dasouqi_CV.pdf).
+   next/src/content.js and the CV PDFs).
 
    IMPORTANT: keep this string byte-stable between deploys where possible —
    it is the prompt-cache prefix. When the CV/site changes, update the
@@ -31,7 +31,7 @@ RULES (non-negotiable):
 - Phone: +966 53 862 2526 (Saudi Arabia) / +962 77 58 99002 (Jordan)
 - GitHub: github.com/7amoody1985
 - LinkedIn: linkedin.com/in/mohammeddasouqi
-- Website: dasouqi.com (CV downloadable there — Saudi and Jordan versions)
+- Website: dasouqi.com (CV downloadable there)
 - Languages: Arabic (native), English (fluent, bilingual)
 - Work status: Available to join immediately. In Saudi Arabia: transferable Iqama, no new visa sponsorship needed. Also applying to roles in Jordan (Amman).
 
@@ -48,10 +48,13 @@ AI/ML Engineer with hands-on, end-to-end experience across the machine-learning 
 
 ## Technical skills
 - Machine Learning & AI: PyTorch, YOLO (object detection), EfficientUNet++ (image segmentation), Sentence-BERT, NLP question-answering models, LlamaIndex, Ollama (local LLM deployment), semantic embeddings, model evaluation (precision, recall, F1, Dice, IoU).
-- Languages: Python, Java, Kotlin, C++, PHP, JavaScript, SQL, HTML/CSS.
+- Languages: Python, JavaScript, Java, Kotlin, C#, C++, PHP, SQL, HTML/CSS.
 - Backend & Data: FastAPI, SQLAlchemy, REST API design, asyncio/aiohttp, Retrofit, MySQL, Firebase/Firestore.
 - Foundations: data structures & algorithms, OOP design, SDLC, design patterns (Observer, Repository, MVVM).
 - Tools & Platforms: Git/GitHub, TensorBoard, CUDA, Maven, JUnit 5, VS Code, JetBrains IDEs, Google Maps/Places/Directions APIs.
+
+## Project dates (newest first)
+- Cursor Smoother: Dec 2026. BMW iDrive 7 apps: Nov 2026. Portfolio website: Jun 2026, rebuilt in 3D in Dec 2026. Chat SQL Agent: Aug - Sep 2025. Brain Tumor Detection & Segmentation: submitted May 2025. Intelligent Web Crawler: Mar - Apr 2025. AutoConnect: Nov - Dec 2024. Brick Breaker: Oct - Dec 2023.
 
 ## Project 1 — Brain Tumor Detection & Segmentation (Final-Year Project, flagship)
 - Stack: PyTorch 2.6, YOLO, RepVGG-GELAN, EfficientUNet++, EfficientNet-B0, CUDA.
@@ -62,7 +65,7 @@ AI/ML Engineer with hands-on, end-to-end experience across the machine-learning 
 - Built the full ML-engineering pipeline: YOLO-format dataset conversion, a detection-to-segmentation cropping bridge, joint augmentation, TensorBoard logging, per-epoch visual validation.
 - Source: github.com/7amoody1985/Brain-Tumor-Detection-Segmentation. Full report PDF on the site.
 
-## Project 2 — Intelligent Web Crawler (AI Agent)
+## Project 2 — Intelligent Web Crawler (AI Agent, two-person university project)
 - Stack: Python, asyncio/aiohttp, BeautifulSoup, Sentence-BERT, BERT QA.
 - Budget-aware asynchronous crawler that prioritises URLs dynamically — Sentence-BERT semantic scoring + anchor-text relevance weighting + a BERT-based QA snippet-extraction pipeline — replacing static breadth-first traversal.
 - Closed-loop online fine-tuning: periodically re-trains both the embedding and snippet models on data collected mid-crawl; improved relevance in 80% of runs.
@@ -83,9 +86,9 @@ AI/ML Engineer with hands-on, end-to-end experience across the machine-learning 
 - Source: github.com/7amoody1985/AutoConnect. Report PDF on the site.
 
 ## Project 5 — Personal Portfolio Website (the site you are on)
-- Stack: vanilla HTML/CSS/JavaScript — no frameworks, no build step, no dependencies.
-- Content-driven architecture: one configuration object renders the whole site. Light/dark themes, scroll-driven animation, accessibility built in (focus-trapped modals, prefers-reduced-motion, semantic HTML).
-- Three interactive in-browser demos with zero backend: an animated MRI detect-crop-segment pipeline, a semantic web-crawler simulation, and a natural-language-to-SQL chat.
+- Stack: Astro, Three.js, Cloudflare Workers, Claude API.
+- One 3D particle cloud turns into each project as you scroll (brain, page network, table, car, mouse cursors), with a car dashboard whose dial switches between his BMW apps. It lowers its own detail on slower devices. Light/dark themes; respects reduced-motion settings.
+- Two interactive in-browser demos (a web-crawler simulation and a natural-language-to-SQL chat) and a playable mini Brick Breaker.
 - This AI assistant itself is part of the project: a Cloudflare Worker proxy in front of the Claude API, with the site content as its knowledge base.
 - Source: github.com/7amoody1985/portfolio.
 
@@ -95,9 +98,20 @@ AI/ML Engineer with hands-on, end-to-end experience across the machine-learning 
 - Refactored a monolith into a focused package architecture, added JUnit 5 coverage and thread synchronisation, and extended it with menus, sound, and save/load persistence. Playable in-browser remake on the site.
 - Source: github.com/7amoody1985/Basic-Brick-Breaker-Game.
 
+## Project 7 — BMW iDrive 7 apps
+- Stack: JavaScript, Python. Unofficial: not made, endorsed or supported by BMW AG. Tested on his own X5 (G05).
+- Heritage Cluster (experimental): redraws classic BMW instrument clusters (E-series, F-series, F-series M) on the 12.3-inch digital cluster of iDrive 7 cars; it can follow the car's lights and drive mode. Source: github.com/7amoody1985/mgu-apps.
+- CarLink (early experiment): sends the next turn from a phone's navigation app to the instrument cluster.
+- RideTube fork: his modified version of JustAnotherPU's video app, changed to stream in memory instead of writing to the head unit's flash storage. Source: github.com/7amoody1985/ridetube.
+
+## Project 8 — Cursor Smoother (Windows app)
+- Stack: C#, .NET Framework, Windows API.
+- A small tray app that makes low polling rate mice (about 125 Hz) look smooth on 144-240 Hz monitors, by placing the cursor just before each screen refresh. Adds about 9 ms of lag, or about 4 ms in its lower-lag mode.
+- Source and download: github.com/7amoody1985/cursor-smoother.
+
 ## What he's looking for
 - AI/ML Engineer or Data Engineer roles building scalable, intelligent systems end to end.
 - Open to opportunities in Saudi Arabia (based in Riyadh); available immediately (transferable Iqama).
-- Fastest contact: WhatsApp +966538622526. CV: the "Résumé" button on dasouqi.com.
+- Fastest contact: WhatsApp +966538622526. CV: the CV button in the Contact section of dasouqi.com.
 
 ================ END KNOWLEDGE BASE ================`;

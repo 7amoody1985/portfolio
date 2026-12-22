@@ -81,10 +81,7 @@ const CONFIG = {
     email:    'mohammeddasouqi@hotmail.com',
     phone:    ['+966 53 862 2526', '+962 77 58 99002'], // one number or a list; [] to hide
     whatsapp: '',                          // WhatsApp number or full wa.me/chat URL; '' = auto-use the first phone number above
-    resume:   [                            // one path, or a list of { label, file }; [] to hide résumé buttons
-      { label: 'Saudi',  file: 'assets/files/Mohammed_Dasouqi_CV.pdf' },
-      { label: 'Jordan', file: 'assets/files/Mohammed_Dasouqi_CV_JO.pdf' },
-    ],
+    resume:   'assets/files/Mohammed_Dasouqi_CV.pdf', // one path, or a list of { label, file }; [] to hide résumé buttons
   },
 
   /* ---- Hero (the first screen) ---- */
