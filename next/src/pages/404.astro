@@ -1,0 +1,36 @@
+---
+import '../styles/site.css';
+import { csp } from '../csp.js';
+import { person, links } from '../content.js';
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {csp && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <title>Page not found, {person.name}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a1516" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try { var t = localStorage.getItem('mdtheme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="bar"><a class="bar__name" href="/">{person.name}<span>.</span></a></header>
+    <main>
+      <section class="scene" id="contact">
+        <div class="copy">
+          <h1>404<span>.</span></h1>
+          <p class="lead">There’s no page here. It may have moved when I rebuilt the site.</p>
+          <p class="actions">
+            <a class="button" href="/">Go to the homepage</a>
+            <a href="/assets/files/Mohammed_Dasouqi_CV.pdf">Get my CV</a>
+            <a href={`mailto:${links.email}`}>Email me</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

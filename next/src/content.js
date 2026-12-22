@@ -153,12 +153,12 @@ export const stops = [
     link: { label: 'Heritage Cluster on GitHub', href: gh('mgu-apps') },
   },
   {
-    id: 'f-series', app: 'Heritage Cluster', name: 'F-series, night', cluster: 'x5_f15_night', glow: '#ff7a3a',
+    id: 'f-series', app: 'Heritage Cluster', name: 'F-series, night', cluster: 'x5_f15_night', glow: '#ff5530',
     text: 'The digital display of the X5 F15 generation, in its Comfort look at night. The app can follow the car’s own lights to switch between day and night.',
     link: { label: 'Heritage Cluster on GitHub', href: gh('mgu-apps') },
   },
   {
-    id: 'f-sport', app: 'Heritage Cluster', name: 'F-series, Sport', cluster: 'x5_f15_sport', glow: '#ff4a3a',
+    id: 'f-sport', app: 'Heritage Cluster', name: 'F-series, Sport', cluster: 'x5_f15_sport', glow: '#ff3434',
     text: 'The Sport face of the same cluster. In the car it follows the drive mode.',
     link: { label: 'Heritage Cluster on GitHub', href: gh('mgu-apps') },
   },

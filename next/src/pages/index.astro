@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { csp } from '../csp.js';
 import { person, links, cvs, stops, projects, project, jobs, degree, skills, languages } from '../content.js';
 
 const brain = project('brain'), cursor = project('cursor-smoother'), crawler = project('crawler'), sql = project('sql'), bmw = project('bmw');
@@ -37,6 +38,8 @@ const chatbot = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {csp && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{person.name}, {person.title}</title>
     <meta name="description" content={person.description} />
     <link rel="canonical" href={`${person.site}/`} />
@@ -45,9 +48,14 @@ const chatbot = {
     <meta property="og:title" content={`${person.name}, ${person.title}`} />
     <meta property="og:description" content={person.description} />
     <meta property="og:image" content={`${person.site}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${person.name}, ${person.title}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a1516" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
