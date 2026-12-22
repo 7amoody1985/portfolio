@@ -13,6 +13,7 @@
 .demo-modal, .game-modal {
   position: fixed; inset: 0; z-index: 500;
   display: grid; place-items: center;
+  grid-template-columns: minmax(0, 1fr); /* the screen sets the width, not the longest line inside */
   padding: 18px;
 }
 .demo-modal[hidden] { display: none; }
@@ -25,7 +26,7 @@
 .demo-win, .game-win {
   position: relative;
   width: min(720px, 100%);
-  max-height: min(86vh, 780px);
+  max-height: min(86vh, 780px); max-height: min(86dvh, 780px);
   display: flex; flex-direction: column;
   border: 1px solid var(--border); border-radius: 14px;
   background: var(--bg);
@@ -41,12 +42,12 @@
 }
 .demo-win__dot, .game-win__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
 .demo-win__title, .game-win__title {
-  margin-left: 8px;
+  margin-left: 8px; min-width: 0;
   font-family: var(--font-mono); font-size: .72rem; color: var(--faint);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .demo-win__close, .game-win__close {
-  margin-left: auto;
+  margin-left: auto; flex: none;
   width: 34px; height: 34px;
   display: grid; place-items: center;
   border-radius: 8px;
@@ -148,7 +149,7 @@
 
 .sqlchat__form { display: flex; gap: 8px; }
 .sqlchat__form input {
-  flex: 1;
+  flex: 1; min-width: 0;
   min-height: 44px; padding: 0 16px;
   border: 1px solid var(--border); border-radius: 999px;
   background: var(--surface); color: var(--text);
@@ -158,7 +159,7 @@
 .sqlchat__form input::placeholder { color: var(--faint); }
 
 /* ==== Brick Breaker popup =============================================== */
-.game-win { width: min(540px, 100%); }
+.game-win { width: min(540px, 100%, max(240px, (100vh - 170px) * 4 / 3)); } /* a phone on its side is short */
 .game-stage { position: relative; padding: 14px; }
 .game-canvas {
   width: 100%; height: auto;
@@ -181,6 +182,7 @@
   padding: 0 16px 14px;
   font-family: var(--font-mono); font-size: .76rem; color: var(--muted);
 }
+.game-foot span:not(.game-hint) { white-space: nowrap; }
 .game-hint { margin-left: auto; color: var(--faint); font-size: .68rem; }
 
 /* ==== AI chat widget (chatbot.js) ======================================= */
@@ -334,6 +336,12 @@ body.has-aichat .to-top { bottom: 84px; }
 }
 
 @media (max-width: 560px) {
+  .demo-modal, .game-modal { padding: 10px; }
+  .demo-win { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .demo-win__stage { padding: 14px; }
+  .demo-win__close, .game-win__close { width: 44px; height: 44px; margin-block: -6px; }
+  .sqlres th, .sqlres td { padding: 6px; }
+  .sqlchat__form input, .aichat__input { font-size: 1rem; } /* smaller, and iPhones zoom the page in */
   .aichat__launcher { right: 14px; bottom: 14px; }
   body.has-aichat .to-top { bottom: 76px; right: 14px; }
   .aichat__panel {
